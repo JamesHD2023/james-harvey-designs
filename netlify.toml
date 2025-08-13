@@ -1,0 +1,46 @@
+[build]
+  # Build command
+  command = "pnpm run build"
+  
+  # Directory to publish
+  publish = "dist"
+  
+  # Node.js version
+  environment = { NODE_VERSION = "18" }
+
+[build.environment]
+  # Enable pnpm
+  NPM_FLAGS = "--version"
+  
+# Redirect rules for SPA routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers for security and performance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Contact form handling (when SendGrid is configured)
+# [[redirects]]
+#   from = "/api/contact"
+#   to = "/.netlify/functions/contact"
+#   status = 200
+
+# Custom 404 page
+# [[redirects]]
+#   from = "/404"
+#   to = "/404.html"
+#   status = 404
+
